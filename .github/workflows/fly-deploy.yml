@@ -8,7 +8,7 @@ on:
 jobs:
   deploy:
     name: Deploy to Fly.io
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.DEPLOY_RUNNER || 'ubuntu-latest' }}
     concurrency:
       group: fly-deploy
       cancel-in-progress: true
